@@ -1,0 +1,61 @@
+{
+  "id": "10000000-0000-4000-8000-000000000001",
+  "slug": "graphite-detailing",
+  "name": "GRAPHITE Detailing",
+  "tagline": "Уход, который видно.",
+  "description": "Профессиональный детейлинг и бережное отношение к вашему автомобилю. Точность в каждой детали.",
+  "address": "Адрес студии уточняется",
+  "phone": "Контакт студии уточняется",
+  "timezone": "Europe/Moscow",
+  "accent": "#4690FF",
+  "heroImage": "/hero-detailing.png",
+  "logoText": "GRAPHITE",
+  "mode": "preview",
+  "openingHours": {
+    "1": "Пн–Вс · 09:00–20:00"
+  },
+  "services": [
+    {
+      "id": "20000000-0000-4000-8000-000000000001",
+      "name": "Комплексная мойка",
+      "description": "Бережная мойка кузова и уборка салона.",
+      "durationMinutes": 120,
+      "bufferMinutes": 30,
+      "priceFrom": 3500,
+      "category": "УХОД"
+    },
+    {
+      "id": "20000000-0000-4000-8000-000000000002",
+      "name": "Полировка кузова",
+      "description": "Восстановление блеска и глубины цвета.",
+      "durationMinutes": 480,
+      "bufferMinutes": 60,
+      "priceFrom": 12000,
+      "category": "ВОССТАНОВЛЕНИЕ"
+    },
+    {
+      "id": "20000000-0000-4000-8000-000000000003",
+      "name": "Керамическое покрытие",
+      "description": "Защита лакокрасочного покрытия.",
+      "durationMinutes": 960,
+      "bufferMinutes": 120,
+      "priceFrom": 18000,
+      "category": "ЗАЩИТА"
+    }
+  ],
+  "resources": [
+    {
+      "id": "30000000-0000-4000-8000-000000000001",
+      "name": "Пост 1"
+    },
+    {
+      "id": "30000000-0000-4000-8000-000000000002",
+      "name": "Пост 2"
+    }
+  ],
+  "gallery": [
+    "/hero-detailing.png",
+    "/hero-detailing.png",
+    "/hero-detailing.png"
+  ]
+}

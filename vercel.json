@@ -1,0 +1,7 @@
+{
+  "rewrites": [
+    { "source": "/platform-admin", "destination": "/index.html" },
+    { "source": "/platform-admin/(.*)", "destination": "/index.html" },
+    { "source": "/s/(.*)", "destination": "/index.html" }
+  ]
+}
