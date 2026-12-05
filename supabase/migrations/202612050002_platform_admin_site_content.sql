@@ -1,4 +1,4 @@
--- Central platform admin and per-tenant website content.
+-- Private central platform admin and separate public published site content.
 create table if not exists public.platform_admins(
   user_id uuid primary key references auth.users(id) on delete cascade,
   created_at timestamptz not null default now()
@@ -16,21 +16,27 @@ for select to authenticated using(user_id=auth.uid());
 create table if not exists public.tenant_site_content(
   tenant_id uuid primary key references public.tenants(id) on delete cascade,
   draft_content jsonb not null,
-  published_content jsonb,
-  updated_at timestamptz not null default now(),
-  published_at timestamptz
+  updated_at timestamptz not null default now()
 );
 alter table public.tenant_site_content enable row level security;
-create policy "public reads published tenant content" on public.tenant_site_content
-for select to anon,authenticated using(published_content is not null);
-create policy "platform admin reads all site drafts" on public.tenant_site_content
-for select to authenticated using(public.is_platform_admin());
-create policy "platform admin creates site content" on public.tenant_site_content
+create policy "platform admin manages private site drafts" on public.tenant_site_content
+for all to authenticated using(public.is_platform_admin()) with check(public.is_platform_admin());
+grant select,insert,update,delete on public.tenant_site_content to authenticated;
+
+create table if not exists public.tenant_site_published_content(
+  tenant_id uuid primary key references public.tenants(id) on delete cascade,
+  content jsonb not null,
+  updated_at timestamptz not null default now()
+);
+alter table public.tenant_site_published_content enable row level security;
+create policy "public reads published site content" on public.tenant_site_published_content
+for select to anon,authenticated using(true);
+create policy "platform admin publishes site content" on public.tenant_site_published_content
 for insert to authenticated with check(public.is_platform_admin());
-create policy "platform admin updates site content" on public.tenant_site_content
+create policy "platform admin updates published site content" on public.tenant_site_published_content
 for update to authenticated using(public.is_platform_admin()) with check(public.is_platform_admin());
-grant select on public.tenant_site_content to anon,authenticated;
-grant insert,update,delete on public.tenant_site_content to authenticated;
+grant select on public.tenant_site_published_content to anon,authenticated;
+grant insert,update,delete on public.tenant_site_published_content to authenticated;
 
 insert into storage.buckets(id,name,public,file_size_limit,allowed_mime_types)
 values('tenant-site-assets','tenant-site-assets',true,10485760,array['image/jpeg','image/png','image/webp','image/avif'])
