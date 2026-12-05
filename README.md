@@ -1,0 +1,2 @@
+# SQL integration test plan
+Add pgTAP/Supabase local tests for: concurrent inserts against one resource; simultaneous booking on separate resources; continuous multi-day ranges; manual blocks; atomic reschedule rollback; idempotency retry; cross-tenant FK rejection; anon PII denial; owner membership scopes; historical price snapshot; received-vs-refunded payments; client-vs-owner AI tool scopes; notification outbox lease and dedupe. These tests are not yet implemented and must pass before live mode.
