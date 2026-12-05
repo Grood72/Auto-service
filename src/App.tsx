@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState, type CSSProperties, type FormEvent } from 'react';
 import { getTenant, type Service, type Tenant } from './tenant';
 import { supabase } from './lib/supabase';
+import PlatformAdminApp from './PlatformAdminApp';
 
 type Draft={serviceId:string;date:string;time:string;name:string;phone:string;car:string};
 type SavedBooking=Draft&{id:string;tenantSlug:string;createdAt:string;status:string;accessToken?:string;price:number};
@@ -21,7 +22,9 @@ function App(){
  return owner?<OwnerApp tenant={tenant}/>:<ClientApp tenant={tenant}/>;
 }
 
-function ClientApp({tenant}:{tenant:Tenant}){
+function ClientApp({tenant:initialTenant}:{tenant:Tenant}){
+ const [tenant,setTenant]=useState<Tenant>(initialTenant);
+ useEffect(()=>{if(!supabase)return;let active=true;supabase.from('tenant_site_published_content').select('content').eq('tenant_id',initialTenant.id).maybeSingle().then(({data})=>{if(active&&data?.content)setTenant({...initialTenant,...(data.content as Partial<Tenant>)});});return()=>{active=false};},[initialTenant.id]);
  const [screen,setScreen]=useState<'home'|'services'|'booking'|'contacts'>('home');
  const [draft,setDraft]=useState<Draft>({serviceId:'',date:addDays(1),time:'',name:'',phone:'',car:''});
  const [slotsNow,setSlotsNow]=useState<string[]>(slots),[busy,setBusy]=useState(false),[error,setError]=useState('');
