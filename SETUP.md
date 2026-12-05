@@ -1,14 +1,28 @@
-# Setup
+# Setup: Vercel + Supabase
 
-1. Install Node.js 22+ and pnpm.
-2. `pnpm install`
-3. `cp .env.example .env.local`; add only the public Supabase URL and anon key to VITE_ variables.
-4. `pnpm exec astryx init`; inspect generated instructions.
-5. `pnpm exec astryx component Button`; use the exact installed-version API.
-6. `pnpm dev`.
+## Frontend
+1. Vercel project → Settings → Environment Variables.
+2. Add `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` from Supabase Project Settings → API.
+3. Redeploy after adding variables.
+4. Never add a Supabase `service_role` key to any `VITE_*` variable.
 
-## Supabase
-Create a Supabase project. Review and apply `supabase/migrations` using the Supabase CLI. Set Edge Function secrets: `SUPABASE_SERVICE_ROLE_KEY`, `LLM_BASE_URL`, `LLM_API_KEY`, `LLM_MODEL`, VAPID keys. Do not place service-role or model keys in frontend env vars.
+## Database
+1. Create a Supabase project.
+2. Open SQL Editor and run `supabase/migrations/202612050001_initial_booking.sql`.
+3. Verify that tenants, services, resources, bookings and resource_occupancies tables exist.
+4. Create an owner account in Supabase Auth.
+5. In SQL Editor, add that user's UUID to `public.tenant_members` for the intended tenant. Example:
+   ```sql
+   insert into public.tenant_members(tenant_id,user_id,role)
+   values ('10000000-0000-4000-8000-000000000001','YOUR_AUTH_USER_UUID','owner');
+   ```
+6. Only after reviewing RLS and testing booking creation, switch the tenant to live:
+   ```sql
+   update public.tenants set mode='live' where slug='graphite-detailing';
+   ```
 
-## Cloudflare Pages
-Build command: `pnpm build`; output: `dist`. Add SPA fallback routing for deep tenant URLs. Configure PWA manifests and tenant-specific worker scopes before enabling install prompts in production.
+## Current mode
+GRAPHITE Detailing is intentionally configured as `preview`. Without Supabase credentials the booking flow stores demo data only in the same browser. This lets you inspect the interface but is not a real shared booking system.
+
+## Build
+Vercel framework preset: Vite. Build command: `npm run build`. Output directory: `dist`.
