@@ -16,7 +16,9 @@ const dateLabel=(s:string)=>new Date(s+'T12:00:00').toLocaleDateString('ru-RU',{
 const slots=Array.from({length:18},(_,i)=>pad(9+Math.floor(i/2))+':'+(i%2?'30':'00'));
 
 function App(){
- const path=window.location.pathname,slug=path.match(/\/s\/([^/]+)/)?.[1]||'graphite-detailing';
+ const path=window.location.pathname;
+ if(path==='/platform-admin'||path.startsWith('/platform-admin/'))return <PlatformAdminApp/>;
+ const slug=path.match(/\/s\/([^/]+)/)?.[1]||'graphite-detailing';
  const tenant=getTenant(slug),owner=/\/owner\/?$/.test(path);
  if(!tenant)return <main className="app-shell"><section className="page-section"><p className="eyebrow">404 / TENANT NOT FOUND</p><h1>Студия не найдена</h1></section></main>;
  return owner?<OwnerApp tenant={tenant}/>:<ClientApp tenant={tenant}/>;
